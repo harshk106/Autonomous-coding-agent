@@ -1,0 +1,59 @@
+{
+  "roles": {
+    "planner": "gemma3-27b",
+    "coder": "ollama-coder",
+    "reviewer": "anthropic",
+    "default": "ollama"
+  },
+  "providers": {
+    "ollama": {
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "qwen3:8b",
+      "timeout": 120
+    },
+    "gemma3-27b": {
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "gemma3:27b",
+      "timeout": 180
+    },
+    "ollama-coder": {
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "qwen2.5-coder:32b",
+      "timeout": 240
+    },
+    "openai": {
+      "type": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key": "",
+      "model": "gpt-4o-mini",
+      "timeout": 60
+    },
+    "anthropic": {
+      "type": "anthropic",
+      "api_key": "",
+      "model": "claude-sonnet-4-20250514",
+      "timeout": 60
+    }
+  },
+  "paths": {
+    "projects_dir": "/Users/HarshK/Documents/Agent-Projects",
+    "scan_dirs": [
+      "/Users/HarshK/Documents",
+      "/Users/HarshK/Documents/Agent-Projects"
+    ]
+  },
+  "agent": {
+    "max_retries": 3,
+    "max_context_chars": 30000,
+    "max_file_size": 5000,
+    "history_length": 10,
+    "auto_install_deps": true,
+    "self_correct": true,
+    "auto_review": true,
+    "max_rounds": 20
+  },
+  "allowed_commands": ["python", "python3", "pip", "pip3", "pytest", "mkdir", "touch", "ls", "cat", "node", "npm"]
+}
